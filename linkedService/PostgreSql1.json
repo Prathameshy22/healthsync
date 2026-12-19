@@ -14,8 +14,7 @@
 					"referenceName": "AzureKeyVault1",
 					"type": "LinkedServiceReference"
 				},
-				"secretName": "postgres-healthcare",
-				"secretVersion": "9c819f9d74d74658ba1089dd2ab57347"
+				"secretName": "postgres-healthcare"
 			},
 			"sslMode": 2,
 			"authenticationType": "Basic"
