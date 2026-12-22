@@ -31,7 +31,7 @@
 				}
 			},
 			{
-				"name": "cuurent_time",
+				"name": "current_time",
 				"type": "SetVariable",
 				"dependsOn": [],
 				"policy": {
@@ -58,7 +58,7 @@
 						]
 					},
 					{
-						"activity": "cuurent_time",
+						"activity": "current_time",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -140,7 +140,58 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/healthcaresync/landing to bronze"
+					"notebookPath": "/healthcaresync/landing to bronze",
+					"baseParameters": {
+						"landing_timestamp": {
+							"value": "@variables('current_time')",
+							"type": "Expression"
+						},
+						"table_name": {
+							"value": "@activity('Lookup1').output.firstRow.bronze_table_name",
+							"type": "Expression"
+						},
+						"source_system": {
+							"value": "@activity('Lookup1').output.firstRow.source_system",
+							"type": "Expression"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "AzureDatabricks1",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "bronze to silver",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "landing to bronze",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/healthcaresync/bronze to silver",
+					"baseParameters": {
+						"landing_timestamp": {
+							"value": "@variables('current_time')",
+							"type": "Expression"
+						},
+						"table_name": {
+							"value": "@activity('Lookup1').output.firstRow.silver_table_name",
+							"type": "Expression"
+						}
+					}
 				},
 				"linkedServiceName": {
 					"referenceName": "AzureDatabricks1",
@@ -156,6 +207,9 @@
 		},
 		"variables": {
 			"current_time": {
+				"type": "String"
+			},
+			"start_time": {
 				"type": "String"
 			}
 		},
