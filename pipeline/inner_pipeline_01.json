@@ -48,7 +48,7 @@
 				}
 			},
 			{
-				"name": "copy_activity_for_Bronze",
+				"name": "source to landing",
 				"type": "Copy",
 				"dependsOn": [
 					{
@@ -126,7 +126,7 @@
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
-						"activity": "copy_activity_for_Bronze",
+						"activity": "source to landing",
 						"dependencyConditions": [
 							"Succeeded"
 						]
