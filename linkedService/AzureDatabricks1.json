@@ -13,14 +13,7 @@
 				},
 				"secretName": "databricks-cluster-access"
 			},
-			"newClusterNodeType": "Standard_DC4as_v5",
-			"newClusterNumOfWorker": "1",
-			"newClusterSparkEnvVars": {
-				"PYSPARK_PYTHON": "/databricks/python3/bin/python3"
-			},
-			"newClusterVersion": "18.x-scala2.13",
-			"clusterOption": "Fixed",
-			"newClusterInitScripts": []
+			"existingClusterId": "1221-093845-j6z0uba3"
 		}
 	}
 }
