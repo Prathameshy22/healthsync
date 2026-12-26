@@ -191,7 +191,7 @@
 							"type": "Expression"
 						},
 						"merge_keys": {
-							"value": "@activity('Lookup1').output.firstRow.merge_keys",
+							"value": "@string(coalesce(activity('Lookup1').output.firstRow.merge_keys\n, ''))",
 							"type": "Expression"
 						}
 					}
