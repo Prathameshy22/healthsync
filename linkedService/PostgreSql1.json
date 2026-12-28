@@ -4,7 +4,7 @@
 		"annotations": [],
 		"type": "PostgreSqlV2",
 		"typeProperties": {
-			"server": "ep-shy-thunder-biw4e2ua-pooler.c-5.ap-southeast-1.aws.neon.tech",
+			"server": "ep-morning-haze-bij5pw4x-pooler.c-5.ap-southeast-1.aws.neon.tech",
 			"port": 5432,
 			"database": "neondb",
 			"username": "neondb_owner",
