@@ -52,7 +52,7 @@
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
-						"activity": "Switch1",
+						"activity": "check_system_source",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -299,7 +299,7 @@
 				}
 			},
 			{
-				"name": "Switch1",
+				"name": "check_system_source",
 				"type": "Switch",
 				"dependsOn": [
 					{
