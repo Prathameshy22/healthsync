@@ -427,7 +427,7 @@
 											"type": "DatasetReference",
 											"parameters": {
 												"folder": {
-													"value": "@activity('Lookup1').output.source_path\r\n",
+													"value": "@activity('Lookup1').output.firstRow.source_path",
 													"type": "Expression"
 												},
 												"container": "source"
