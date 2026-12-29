@@ -414,33 +414,39 @@
 											}
 										},
 										"sink": {
-											"type": "BinarySink",
+											"type": "ParquetSink",
 											"storeSettings": {
 												"type": "AzureBlobFSWriteSettings"
+											},
+											"formatSettings": {
+												"type": "ParquetWriteSettings"
 											}
 										},
 										"enableStaging": false
 									},
 									"inputs": [
 										{
-											"referenceName": "DS_csv_binary",
+											"referenceName": "Binary1",
 											"type": "DatasetReference",
 											"parameters": {
+												"container": "source",
 												"folder": {
 													"value": "@activity('Lookup1').output.firstRow.source_path",
 													"type": "Expression"
-												},
-												"container": "source"
+												}
 											}
 										}
 									],
 									"outputs": [
 										{
-											"referenceName": "DS_csv_binary",
+											"referenceName": "Parquet3",
 											"type": "DatasetReference",
 											"parameters": {
-												"folder": "@concat(     activity('Lookup1').output.firstRow.source_system,     '/',     activity('Lookup1').output.firstRow.source_table_name,     '/',     variables('current_time') )",
-												"container": "landing"
+												"container": "landing",
+												"folder": {
+													"value": "@activity('Lookup1').output.firstRow.source_path",
+													"type": "Expression"
+												}
 											}
 										}
 									]
