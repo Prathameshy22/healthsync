@@ -78,6 +78,10 @@
 							"type": "Expression"
 						},
 						"source_system": {
+							"value": "@activity('Lookup1').output.firstRow.source_system",
+							"type": "Expression"
+						},
+						"source_file_format": {
 							"value": "@activity('Lookup1').output.firstRow.source_file_format",
 							"type": "Expression"
 						}
