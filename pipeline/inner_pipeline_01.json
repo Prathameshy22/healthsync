@@ -402,7 +402,7 @@
 											"type": "BinarySource",
 											"storeSettings": {
 												"type": "AzureBlobFSReadSettings",
-												"recursive": true,
+												"recursive": false,
 												"modifiedDatetimeStart": {
 													"value": "@variables('watermark_value')",
 													"type": "Expression"
@@ -411,6 +411,12 @@
 											},
 											"formatSettings": {
 												"type": "BinaryReadSettings"
+											}
+										},
+										"sink": {
+											"type": "BinarySink",
+											"storeSettings": {
+												"type": "AzureBlobFSWriteSettings"
 											}
 										},
 										"enableStaging": false
@@ -423,7 +429,18 @@
 												"folder": {
 													"value": "@activity('Lookup1').output.source_path\r\n",
 													"type": "Expression"
-												}
+												},
+												"container": "source"
+											}
+										}
+									],
+									"outputs": [
+										{
+											"referenceName": "DS_csv_binary",
+											"type": "DatasetReference",
+											"parameters": {
+												"folder": "@concat(     activity('Lookup1').output.firstRow.source_system,     '/',     activity('Lookup1').output.firstRow.source_table_name,     '/',     variables('current_time') )",
+												"container": "landing"
 											}
 										}
 									]
