@@ -453,7 +453,7 @@
 											"parameters": {
 												"container": "landing",
 												"folder": {
-													"value": "@activity('Lookup1').output.firstRow.source_path",
+													"value": "@concat(\n    activity('Lookup1').output.firstRow.source_system,\n    '/',\n    activity('Lookup1').output.firstRow.source_table_name,\n    '/',\n    variables('current_time')\n)",
 													"type": "Expression"
 												}
 											}
