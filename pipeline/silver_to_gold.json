@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "list of source tables from Azure SQL",
+				"name": "list of source tables",
 				"type": "Lookup",
 				"dependsOn": [],
 				"policy": {
@@ -36,7 +36,7 @@
 				"type": "ForEach",
 				"dependsOn": [
 					{
-						"activity": "list of source tables from Azure SQL",
+						"activity": "list of source tables",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -45,7 +45,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@activity('list of source tables from Azure SQL').output.value",
+						"value": "@activity('list of source tables').output.value",
 						"type": "Expression"
 					},
 					"isSequential": false,
