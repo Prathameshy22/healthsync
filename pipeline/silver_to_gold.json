@@ -34,8 +34,6 @@
 			{
 				"name": "for_each_activity_table_list",
 				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "list of source tables from Azure SQL",
