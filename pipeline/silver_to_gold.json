@@ -136,26 +136,8 @@
 							"userProperties": [],
 							"typeProperties": {
 								"notebookPath": {
-									"value": "/healthcaresync/Gold/@{item().gold_table_name}",
+									"value": "@concat('/healthcaresync/Gold/', item().gold_table_name)",
 									"type": "Expression"
-								},
-								"baseParameters": {
-									"landing_timestamp": {
-										"value": "@variables('current_time')",
-										"type": "Expression"
-									},
-									"table_name": {
-										"value": "@activity('Lookup1').output.firstRow.bronze_table_name",
-										"type": "Expression"
-									},
-									"source_system": {
-										"value": "@activity('Lookup1').output.firstRow.source_system",
-										"type": "Expression"
-									},
-									"source_file_format": {
-										"value": "@activity('Lookup1').output.firstRow.source_file_format",
-										"type": "Expression"
-									}
 								}
 							},
 							"linkedServiceName": {
